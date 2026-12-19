@@ -1,6 +1,6 @@
 window.SG_CONFIG = {
-  STATIC_MODE: true,
+  STATIC_MODE: false,
   CONTACT_EMAIL: "",
   CONTACT_PHONE: "",
-  API_BASE: ""
+  API_BASE: "https://skillgrah-api.onrender.com"
 };
