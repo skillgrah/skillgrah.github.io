@@ -1,0 +1,39 @@
+name: P2 SEO quality checks
+
+on:
+  push:
+    branches: [seo-p2]
+  pull_request:
+    branches: [main]
+    paths:
+      - "**.html"
+      - "assets/**"
+      - "data/catalog.json"
+      - "robots.txt"
+      - "sitemap.xml"
+      - "scripts/p2_seo_audit.py"
+      - ".github/workflows/p2-seo-checks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-audit:
+    name: Static SEO and integrity audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate static SEO and internal links
+        run: python scripts/p2_seo_audit.py
+      - name: Check website JavaScript syntax
+        run: node --check assets/app.js

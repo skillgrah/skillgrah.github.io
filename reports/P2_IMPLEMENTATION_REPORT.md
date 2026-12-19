@@ -1,39 +1,38 @@
 # SKILLGRAH P2 — Implementation Report
 
-## Branch
+**Target branch:** `seo-p2`  
+**Production branch:** `main` (not modified)  
+**Deployment:** Not performed
 
-`seo-p2` (branched from production `main`; production was not modified).
+## Implemented source changes
 
-## Changes made
-
-1. Added 7 standalone, crawlable category pages:
-   - `category-technology.html`
-   - `category-creative.html`
-   - `category-life-skills.html`
-   - `category-communication.html`
-   - `category-business.html`
-   - `category-science.html`
-   - `category-finance.html`
-2. Added 14 standalone, crawlable skill pages, one for each existing catalogue entry.
-3. Added unique page titles, descriptions, canonical URLs, Open Graph titles/descriptions/URLs, and initial-HTML H1/content to all new landing pages.
-4. Updated client-side routing so static category and skill pages hydrate from the same catalogue while retaining support for the old query routes.
-5. Updated generated category/skill card links and homepage category links to use the new static URLs.
-6. Added canonical and Open Graph URL metadata to the existing primary pages.
-7. Marked legacy query-driven `category.html` and `skill.html` routes `noindex,follow`, removed their incorrect canonical tags, and added useful fallback content.
-8. Marked the unfinished Privacy and Terms placeholder pages `noindex,follow`; removed them from the sitemap without inventing legal policy text.
-9. Expanded the XML sitemap to include the homepage, 5 primary informational/catalogue pages, all 7 category pages and all 14 skill pages.
-10. Kept `robots.txt` crawl-permissive and pointed it to the sitemap. Legacy noindex directives remain crawlable so bots can read the robots meta tags.
-11. Updated the application script cache version on the HTML pages.
+1. Added 7 crawlable category landing pages and 14 crawlable skill landing pages with page-specific initial HTML content, one H1, title, description, canonical, Open Graph metadata and contextual category/skill links.
+2. Updated sitemap coverage to 27 indexable URLs: homepage, five primary pages, seven categories and fourteen skills.
+3. Retained legacy `category.html?c=` and `skill.html?id=` routes for compatibility, but marked their templates `noindex,follow` and removed the incorrect canonical to Explore.
+4. Kept the unfinished Privacy and Terms placeholders `noindex,follow` and outside the sitemap.
+5. Updated category links generated on the homepage to target their static category landing pages rather than `explore.html?category=...`.
+6. Made static category/skill route slugs authoritative over conflicting `c`/`id` query parameters.
+7. Corrected `pageTitle()` so it changes the visible document title and Open Graph title without overwriting each static page's unique meta description and Open Graph description.
+8. Rewrote short primary-page descriptions to be page-specific and at least 100 characters. Corrected awkward metadata wording in Practical Life Skills, Python and Spoken English.
+9. Added a static `noscript` primary navigation fallback, with a mobile-specific CSS rule so the links remain visible when JavaScript is disabled. The existing JavaScript menu remains active when scripts run.
+10. Added a `noindex,follow` directive to the standalone 404 document.
+11. Added `scripts/p2_seo_audit.py`, a dependency-free HTML/canonical/metadata/sitemap/internal-link/catalogue validator.
+12. Added `.github/workflows/p2-seo-checks.yml` to run the static audit and `node --check assets/app.js` on pushes to `seo-p2`, on relevant pull requests to `main`, and by manual dispatch.
 
 ## Preserved
 
-- Existing visual design and CSS.
-- Existing 7 categories and 14 skills.
-- Existing catalogue JSON.
-- Existing search/filter and page-rendering logic, apart from route targets.
-- Existing GitHub Pages static hosting model.
+- Existing branding and visual system.
+- Existing 7 categories and 14 skills in `data/catalog.json`.
+- Existing search/filter code and static-mode catalogue loading.
+- Existing enquiry/trainer/contact form behavior (no new backend behavior enabled).
+- Legacy query routes for old links, with noindex protection.
+- GitHub Pages static hosting source.
 - Existing production `main` branch.
 
-## Not changed
+## Not implemented
 
-No Cloudflare production settings, DNS, Worker code, API endpoints, forms, legal policies, payment workflows or production deployment settings were modified.
+No new stock imagery, testimonials, prices, ratings, certifications, trainer claims, backend endpoints or legal policy text were invented. No Cloudflare configuration, DNS, GitHub Pages settings, production deployment or merge was changed.
+
+## HTTP security headers
+
+The live host response showed GitHub Pages/Fastly delivery rather than an evident Cloudflare Worker/proxy. The scan showed HSTS, but not CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy or Permissions-Policy. These headers cannot be truthfully marked fixed by adding HTML metadata or an ineffective GitHub Pages `_headers` file. They remain a hosting/edge configuration blocker, deliberately not changed without deployment approval.

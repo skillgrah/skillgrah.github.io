@@ -1,9 +1,11 @@
 # SKILLGRAH P2 — Remaining Issues
 
-1. **Security headers:** Not configured. The live traffic path and Cloudflare Worker/zone route must be verified before changing edge configuration. Do not claim header remediation until actual HTTPS response headers are captured.
-2. **Legal pages:** Privacy and Terms remain placeholders and are intentionally noindex. Replace them with accurate, legally reviewed policies before enabling public user-data collection or a full commercial launch.
-3. **Live deployment:** Changes are on `seo-p2`; they have not been merged or deployed.
-4. **Browser QA:** Run mobile/desktop browser checks and a fresh WebsiteCrawler audit after a preview deployment.
-5. **External indexing:** Submit the updated sitemap in Google Search Console after deployment. Indexing is controlled by search engines and is not guaranteed.
-6. **Image findings:** Do not add decorative or irrelevant imagery solely to silence the crawler. Add genuine page-specific images only when they improve the experience.
-7. **Forms:** Existing static-mode forms remain disabled; P2 did not activate backend functionality.
+1. **HTTP security headers — unresolved, hosting-level blocker.** The live response is served by GitHub Pages/Fastly and currently lacks CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy. HSTS is present. The repository cannot set these headers on standard GitHub Pages by adding `_headers` or HTML tags. An approved Cloudflare Worker/proxy or another response-header-capable host is required, followed by direct HTTPS header verification. No production configuration was changed.
+2. **Deployment and live SEO verification — outstanding.** `seo-p2` has not been merged or deployed. The live main branch will continue to serve the old 8-URL sitemap and query-based category links until an approved release.
+3. **Browser and responsive QA — outstanding.** Test the actual preview at desktop and mobile widths, with JavaScript enabled and disabled. Verify no duplicate header and that the no-script fallback remains visible.
+4. **Lighthouse/Core Web Vitals/accessibility — not run.** These require a browser runtime and a deployable preview. Do not infer a score from source files.
+5. **Fresh WebsiteCrawler re-crawl — outstanding.** The supplied 19 December report is the baseline; a new scan should target a preview or approved deployment.
+6. **Legal pages — intentionally noindex.** Privacy and Terms remain placeholders pending accurate, legally reviewed content. Keep them out of the sitemap until complete.
+7. **Images — restrained by design.** The official wordmark is used in primary navigation. No skill-specific imagery was available in the supplied catalogue, so no irrelevant stock images were added.
+8. **External indexing — outstanding.** Submit the updated sitemap in Search Console only after the branch is approved and deployed. Search engine indexing is not guaranteed.
+9. **Local Git working-tree status — unavailable.** The remote GitHub branch was inspected and updated through the connected GitHub API. A local `git status` could not be obtained because cloning the remote repository failed due to network/DNS restrictions in this environment.
