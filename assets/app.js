@@ -1,7 +1,7 @@
 (()=>{'use strict';
 const $=(s,r=document)=>r.querySelector(s), page=document.body.dataset.page, params=new URLSearchParams(location.search), CFG=window.SG_CONFIG||{};
-const categoryRoute=location.pathname.match(/\\/category-([a-z0-9-]+)\\.html$/);
-const skillRoute=location.pathname.match(/\\/skill-([a-z0-9-]+)\\.html$/);
+const categoryRoute=location.pathname.match(/category-([a-z0-9-]+)[.]html$/);
+const skillRoute=location.pathname.match(/skill-([a-z0-9-]+)[.]html$/);
 if(categoryRoute&&!params.has('c'))params.set('c',categoryRoute[1]);
 if(skillRoute&&!params.has('id'))params.set('id',skillRoute[1]);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=String(text);if(cls)n.className=cls;return n};
