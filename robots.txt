@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# Legacy query-driven detail endpoints are retained for compatibility but excluded from indexing.
+Disallow: /category.html
+Disallow: /skill.html
+
 Sitemap: https://skillgrah.github.io/sitemap.xml
