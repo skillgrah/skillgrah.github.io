@@ -1,7 +1,7 @@
 # SKILLGRAH P2 — Remaining Issues
 
 1. **HTTP security headers — unresolved, hosting-level blocker.** The live response is served by GitHub Pages/Fastly and currently lacks CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy and Permissions-Policy. HSTS is present. The repository cannot set these headers on standard GitHub Pages by adding `_headers` or HTML tags. An approved Cloudflare Worker/proxy or another response-header-capable host is required, followed by direct HTTPS header verification. No production configuration was changed.
-2. **Deployment and live SEO verification — outstanding.** `seo-p2` has not been merged or deployed. The live main branch will continue to serve the old 8-URL sitemap and query-based category links until an approved release.
+2. **Deployment and live SEO verification — outstanding.** `seo-p2` has not been merged or deployed. The live `main` branch will continue to serve the old 8-URL sitemap and query-based category links until an approved release.
 3. **Browser and responsive QA — outstanding.** Test the actual preview at desktop and mobile widths, with JavaScript enabled and disabled. Verify no duplicate header and that the no-script fallback remains visible.
 4. **Lighthouse/Core Web Vitals/accessibility — not run.** These require a browser runtime and a deployable preview. Do not infer a score from source files.
 5. **Fresh WebsiteCrawler re-crawl — outstanding.** The supplied 19 December report is the baseline; a new scan should target a preview or approved deployment.

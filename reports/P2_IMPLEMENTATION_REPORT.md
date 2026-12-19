@@ -2,7 +2,23 @@
 
 **Target branch:** `seo-p2`  
 **Production branch:** `main` (not modified)  
+**Current implementation commit:** `d0e9a9865f11477cd87317dd0c19c97ad9edc478`  
 **Deployment:** Not performed
+
+## Before / after
+
+| Area | Baseline `main` | `seo-p2` source |
+|---|---|---|
+| Sitemap coverage | 8 URLs | 27 canonical URLs |
+| Crawlable category detail pages | Query-parameter template | 7 standalone category pages |
+| Crawlable skill detail pages | Query-parameter template | 14 standalone skill pages |
+| Indexable pages with unique title | Shared/generic detail metadata | 27 |
+| Indexable pages with unique description | Shared/generic detail metadata | 27 |
+| Indexable pages with an initial-HTML H1 | 7 category/skill templates missing H1 at initial response | 27 pages with one H1 each |
+| Canonical consistency | 7 incorrect detail canonicals and 3 missing canonicals in crawler report | 27 indexable canonicals align with page URLs and sitemap |
+| Essential navigation without JS | Header container initially empty | No-script nav fallback on indexable and legacy/noindex pages |
+| Query-based category links | Homepage cards emitted query-based links | Category links target standalone category paths |
+| HTTP security headers | HSTS present; 5 requested headers absent on live GitHub Pages response | Unresolved; edge/hosting change required |
 
 ## Implemented source changes
 
@@ -18,6 +34,12 @@
 10. Added a `noindex,follow` directive to the standalone 404 document.
 11. Added `scripts/p2_seo_audit.py`, a dependency-free HTML/canonical/metadata/sitemap/internal-link/catalogue validator.
 12. Added `.github/workflows/p2-seo-checks.yml` to run the static audit and `node --check assets/app.js` on pushes to `seo-p2`, on relevant pull requests to `main`, and by manual dispatch.
+
+## Automated CI verification
+
+GitHub Actions workflow **P2 SEO quality checks**, run **#1**, run ID `50495663943`, commit `d0e9a9865f11477cd87317dd0c19c97ad9edc478`, completed with conclusion **success** on 19 December 2026.
+
+The job ran Python 3.12.16 and Node.js 22.24.0. The static audit reported 27 indexable pages, 27 unique titles, 27 unique descriptions, 27 sitemap canonical URLs, 7 categories and 14 skills. It passed the H1, canonical/Open Graph, navigation, local-link, noindex and query-routing checks. `node --check assets/app.js` also passed.
 
 ## Preserved
 
